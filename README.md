@@ -98,48 +98,49 @@ Their performance is evaluated using classification accuracy.
 
 ## ⚙️ Project Workflow
 
-```text
-        START
-          |
-          v
-   Import Libraries
-          |
-          v
-   Generate Dataset
-          |
-          v
-   Define PASS/FAIL Conditions
-          |
-          v
-   Data Preprocessing
-          |
-          v
-   Train-Test Splitting
-          |
-          v
-     Feature Scaling
-          |
-          v
-    Model Training
-          |
-     +----+----+
-     |    |    |
-     v    v    v
-    RF   DT   LR
-     |    |    |
-     +----+----+
-          |
-          v
-    Model Evaluation
-          |
-          v
-    Best Model Selection
-          |
-          v
-    New Data Prediction
-          |
-          v
-       PASS / FAIL
-          |
-          v
-         END
+## ⚙️ Project Workflow
+
+```mermaid
+flowchart TD
+
+    A([START]) --> B[Import Required Libraries]
+
+    B --> C[Generate Semiconductor Dataset]
+
+    C --> D[Define PASS / FAIL Conditions]
+
+    D --> E[Data Preprocessing]
+
+    E --> F[Train-Test Splitting]
+
+    F --> G[Feature Scaling]
+
+    G --> H[Machine Learning Model Training]
+
+    H --> I[Random Forest]
+    H --> J[Decision Tree]
+    H --> K[Logistic Regression]
+
+    I --> L[Model Evaluation]
+    J --> L
+    K --> L
+
+    L --> M[Compare Model Accuracy]
+
+    M --> N[Best Model Selection]
+
+    N --> O[New Data Prediction]
+
+    O --> P{Prediction Result}
+
+    P --> Q[PASS]
+    P --> R[FAIL]
+
+    Q --> S([END])
+    R --> S
+
+    style A fill:#d4edda,stroke:#28a745,color:#000
+    style S fill:#d4edda,stroke:#28a745,color:#000
+    style P fill:#fff3cd,stroke:#ffc107,color:#000
+    style Q fill:#d4edda,stroke:#28a745,color:#000
+    style R fill:#f8d7da,stroke:#dc3545,color:#000
